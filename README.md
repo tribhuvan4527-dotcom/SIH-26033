@@ -28,7 +28,7 @@ A working prototype (this repository) of a direct farmer-to-buyer marketplace wi
 **Points:** create listing +10 · place order +10 · unlock group discount (buyer +15, farmer +20).
 
 ## Architecture Diagram
-![Architecture](docs/architecture.svg)
+![Architecture](docs/architecture.png)
 
 ```mermaid
 flowchart TD
