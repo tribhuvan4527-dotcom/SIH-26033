@@ -1,0 +1,10 @@
+{% extends "market/base.html" %}{% block content %}
+<h2>Fresh produce direct from farmers</h2>
+<form method="get"><input name="q" value="{{ q }}" placeholder="Search crop (Tomato, Onion…)"> <button class="primary">Search</button></form>
+{% for l in listings %}<div class="card">
+<h3><a href="{% url 'detail' l.pk %}">{{ l.crop }}</a> · Grade {{ l.grade }} · ₹{{ l.current_price }}/kg</h3>
+<div>{{ l.farmer.username }} <span class="badge">{{ l.farmer_badge }}</span> · {{ l.area }} · {{ l.remaining_kg }} kg left</div>
+<small>Group order: {{ l.ordered_kg }}/{{ l.group_target_kg }} kg {% if l.group_unlocked %}— 5% discount unlocked 🎉{% endif %}</small>
+<div class="bar"><i style="width:{{ l.progress_pct }}%"></i></div></div>
+{% empty %}<p>No listings yet. Farmers can add one from “Sell”.</p>{% endfor %}
+{% endblock %}

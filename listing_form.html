@@ -1,0 +1,15 @@
+{% extends "market/base.html" %}{% block content %}
+<h2>Create a listing / புதிய பட்டியல்</h2>
+<div class="card"><form method="post">{% csrf_token %}{{ form.as_p }}<div id="hint"></div><button class="primary">Publish</button></form></div>
+<p>Click the map to set the pickup location:</p><div id="map" style="height:300px"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([12.97,80.15],10);let pin;
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+map.on('click',e=>{if(pin)map.removeLayer(pin);pin=L.marker(e.latlng).addTo(map);
+document.getElementById('id_lat').value=e.latlng.lat.toFixed(5);document.getElementById('id_lon').value=e.latlng.lng.toFixed(5);});
+async function hint(){const c=document.getElementById('id_crop').value,g=document.getElementById('id_grade').value;if(!c)return;
+const r=await (await fetch(`{% url 'price_api' %}?crop=${encodeURIComponent(c)}&grade=${g}`)).json(),s=r.suggestion;
+document.getElementById('hint').textContent=s?`Suggested price: ₹${s.low}–₹${s.high}/kg (${s.factors.join('; ')})`:'No price suggestion yet for this crop.';}
+['id_crop','id_grade'].forEach(i=>document.getElementById(i).addEventListener('change',hint));
+</script>{% endblock %}

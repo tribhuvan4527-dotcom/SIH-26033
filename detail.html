@@ -1,0 +1,15 @@
+{% extends "market/base.html" %}{% block content %}
+<div class="card"><h2>{{ listing.crop }} · Grade {{ listing.grade }}</h2>
+<p>Farmer: <b>{{ listing.farmer.username }}</b> <span class="badge">{{ listing.farmer_badge }}</span> · Pickup: {{ listing.area }}</p>
+<p>Price: <b>₹{{ listing.current_price }}/kg</b>{% if listing.group_unlocked %} (group discount applied; base ₹{{ listing.price_per_kg }}){% endif %} · Available: {{ listing.remaining_kg }} of {{ listing.quantity_kg }} kg</p>
+<small>Group target {{ listing.ordered_kg }}/{{ listing.group_target_kg }} kg — nearby buyers combine orders to unlock 5% off.</small>
+<div class="bar"><i style="width:{{ listing.progress_pct }}%"></i></div>
+{% if user == listing.farmer %}<p><a href="{% url 'routes' listing.pk %}">View delivery route plan →</a></p>{% endif %}</div>
+
+<div class="card"><h3>AI assistants</h3>
+{% if price %}<p><b>Price assistant:</b> ₹{{ price.low }} – ₹{{ price.high }}/kg (median ₹{{ price.mid }}).<br><small>Factors: {{ price.factors|join:"; " }}</small></p>{% else %}<p>Price assistant: not enough listings yet.</p>{% endif %}
+{% if demand %}<p><b>Demand assistant:</b> ≈ {{ demand.next_week_kg }} kg next week (last week {{ demand.last_week_kg }} kg{% if demand.trend_pct != None %}, trend {{ demand.trend_pct }}%{% endif %}).</p>{% else %}<p>Demand assistant: no recent orders.</p>{% endif %}</div>
+
+<div class="card"><h3>Place an order</h3>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="primary">Order</button></form></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "market/base.html" %}{% block content %}
+<h2>🏆 Leaderboard</h2>
+<p>Earn points: create a listing (+10), place an order (+10), unlock a group discount (buyer +15, farmer +20).
+Badges: Seedling → Sprout (50) → Harvester (150) → Agri Champion (400).</p>
+<div class="card"><table><tr><th>#</th><th>User</th><th>Points</th><th>Badge</th></tr>
+{% for p in profiles %}<tr><td>{{ forloop.counter }}</td><td>{{ p.user.username }}</td><td>{{ p.points }}</td><td><span class="badge">{{ p.badge }}</span></td></tr>
+{% empty %}<tr><td colspan="4">No points yet.</td></tr>{% endfor %}</table></div>{% endblock %}

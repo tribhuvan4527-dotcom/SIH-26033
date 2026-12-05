@@ -1,0 +1,5 @@
+Django>=4.2
+# Production / phase-3 analytics (optional for the prototype):
+# pandas
+# scikit-learn
+# psycopg2-binary
